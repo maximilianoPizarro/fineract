@@ -1,1 +1,16 @@
-Thank you for installing Fineract!
+Thank you for installing Fineract.
+
+The UI is published through the NGINX proxy (service fineract-nginx-service).
+NGINX sends / to the UI and /fineract-provider/ to the backend.
+{{- if .Values.route.enabled }}
+{{- $host := include "fineract.routeHost" . }}
+{{- if $host }}
+
+Open the UI at:
+  https://{{ $host }}
+{{- else }}
+
+OpenShift will assign the apps wildcard hostname. Read it with:
+  oc get route {{ .Release.Name }} -n {{ .Release.Namespace }} -o jsonpath='https://{.spec.host}{"\n"}'
+{{- end }}
+{{- end }}

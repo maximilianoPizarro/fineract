@@ -6,6 +6,31 @@ entries:
       charts.openshift.io/provider-display-name: maximilianoPizarro
     apiVersion: v2
     appVersion: v1.12.1
+    created: "2026-12-14T11:57:22.9109135-03:00"
+    description: Apache Fineract is an open source microfinance platform that provides
+      a robust and scalable solution for financial institutions, enabling the management
+      of loans, savings, customers and financial reporting
+    digest: 33d6055a2edc3cb850f2119b4d062d1e3cbef7da67ec3e304f02857cf1a7b80f
+    home: https://github.com/apache/fineract
+    icon: https://fineract.apache.org/images/apache-fineract-logo.png
+    keywords:
+    - microfinance
+    kubeVersion: '>=1.31.0'
+    maintainers:
+    - email: maximiliano.pizarro.5@gmail.com
+      name: Maximiliano Pizarro
+    name: fineract
+    sources:
+    - https://github.com/maximilianoPizarro/fineract
+    type: application
+    urls:
+    - fineract-0.1.2.tgz
+    version: 0.1.2
+  - annotations:
+      charts.openshift.io/name: Fineract
+      charts.openshift.io/provider-display-name: maximilianoPizarro
+    apiVersion: v2
+    appVersion: v1.12.1
     created: "2025-10-30T20:02:33.9568978-03:00"
     description: Apache Fineract is an open source microfinance platform that provides
       a robust and scalable solution for financial institutions, enabling the management
@@ -49,4 +74,4 @@ entries:
     urls:
     - fineract-0.1.0.tgz
     version: 0.1.0
-generated: "2025-10-30T20:02:33.9507902-03:00"
+generated: "2026-12-14T11:57:22.893525-03:00"

@@ -15,6 +15,23 @@
 # limitations under the License.
 #
 
+{{/*
+Route host on the cluster apps wildcard. An empty host, or the old
+placeholder fineract.openshiftapps.com, is replaced with
+<release>-<namespace>.<ingress domain> when the cluster Ingress is readable.
+*/}}
+{{- define "fineract.routeHost" -}}
+{{- $host := .Values.route.host | default "" -}}
+{{- if or (not $host) (eq $host "fineract.openshiftapps.com") -}}
+{{- $ingress := lookup "config.openshift.io/v1" "Ingress" "" "cluster" -}}
+{{- if and $ingress $ingress.spec $ingress.spec.domain -}}
+{{- printf "%s-%s.%s" .Release.Name .Release.Namespace $ingress.spec.domain -}}
+{{- end -}}
+{{- else -}}
+{{- $host -}}
+{{- end -}}
+{{- end -}}
+
 {{- define "mysql_host" -}}
 {{ .Release.Name }}-mysql.{{ .Release.Namespace }}
 {{- end -}}

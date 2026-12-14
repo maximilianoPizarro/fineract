@@ -25,7 +25,8 @@ metadata:
     app: fineract
     tier: ui
   annotations:
-    app.openshift.io/connects-to: '[{"apiVersion":"apps/v1","kind":"Deployment","name":"fineract-backend"}]'    
+    app.openshift.io/connects-to: '[{"apiVersion":"apps/v1","kind":"Deployment","name":"fineract-backend"}]'
+    app.openshift.io/custom-icon: {{ .Chart.Icon | quote }}    
 spec:
   replicas: {{ .Values.fineractUI.replicas }}
   selector:

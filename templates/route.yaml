@@ -1,3 +1,5 @@
+{{- if .Values.route.enabled }}
+{{- $host := include "fineract.routeHost" . }}
 kind: Route
 apiVersion: route.openshift.io/v1
 metadata:
@@ -5,7 +7,14 @@ metadata:
   namespace: {{ .Release.Namespace }}
   labels:
     app: fineract-proxy
+  annotations:
+    # The apps wildcard URL enters through the NGINX proxy, which serves the UI and the API.
+    app.openshift.io/connects-to: '[{"apiVersion":"apps/v1","kind":"Deployment","name":"fineract-nginx-proxy"}]'
+    haproxy.router.openshift.io/timeout: 5m
 spec:
+  {{- if $host }}
+  host: {{ $host | quote }}
+  {{- end }}
   to:
     kind: Service
     name: fineract-nginx-service
@@ -15,3 +24,5 @@ spec:
   tls:
     termination: edge
     insecureEdgeTerminationPolicy: Redirect
+  wildcardPolicy: None
+{{- end }}

@@ -18,7 +18,7 @@ Apache Fineract is an open source microfinance platform that provides a robust a
 
 ### TL;DR
 
-Apache Fineract is an open-source platform for microfinance that provides core banking functionality for lending, savings and client management. This deployment architecture uses two separate MariaDB instances (one for the default/global database and one for tenant data), with an NGINX server acting as the application gateway/reverse proxy. Default admin credentials shipped in this chart are: user `mifos` and password `password`. This deployment requires at least 4 vCPU for the Fineract backend (for Liquibase migrations) and 16 GiB of RAM for the entire architecture.
+Apache Fineract is an open-source platform for microfinance that provides core banking functionality for lending, savings and client management. This deployment architecture uses two separate MariaDB instances (one for the default/global database and one for tenant data), with an NGINX server acting as the application gateway/reverse proxy. Default admin credentials shipped in this chart are: user `mifos` and password `password`. The backend requests 500m CPU and 2Gi of memory (limit 2 CPU / 4Gi) so it can schedule on a 4 vCPU worker. Leaving the request empty makes Kubernetes copy the limit, and a 4 CPU request never fits those nodes. The UI Route uses the cluster apps wildcard when `route.host` is empty.
 
 # Architecture
 

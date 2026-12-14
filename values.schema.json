@@ -104,13 +104,13 @@
               "additionalProperties": false,
               "properties": {
                 "cpu": {
-                  "default": "4000m",
+                  "default": "2",
                   "required": [],
                   "title": "cpu",
                   "type": "string"
                 },
                 "memory": {
-                  "default": "16Gi",
+                  "default": "4Gi",
                   "required": [],
                   "title": "memory",
                   "type": "string"
@@ -122,10 +122,34 @@
               ],
               "title": "limits",
               "type": "object"
+            },
+            "requests": {
+              "additionalProperties": false,
+              "properties": {
+                "cpu": {
+                  "default": "500m",
+                  "required": [],
+                  "title": "cpu",
+                  "type": "string"
+                },
+                "memory": {
+                  "default": "2Gi",
+                  "required": [],
+                  "title": "memory",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "cpu",
+                "memory"
+              ],
+              "title": "requests",
+              "type": "object"
             }
           },
           "required": [
-            "limits"
+            "limits",
+            "requests"
           ],
           "title": "resources",
           "type": "object"
@@ -443,7 +467,8 @@
           "type": "boolean"
         },
         "host": {
-          "default": "fineract.openshiftapps.com",
+          "default": "",
+          "description": "Hostname. Empty uses the cluster apps wildcard <release>-<namespace>.<ingress-domain>.",
           "required": [],
           "title": "host",
           "type": "string"

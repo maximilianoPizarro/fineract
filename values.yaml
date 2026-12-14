@@ -37,11 +37,16 @@ fineractServer:
     LOG_OUTPUT_TYPE: console_plain
   # -- Same as `extraEnv` but passed as secrets
   extraSecretEnv: {}
-  # -- Resource settings for Backend pods
+  # -- Resource settings for Backend pods.
+  # Requests must be set. Kubernetes copies an unset request from the limit,
+  # and a 4 CPU request cannot schedule on a 4 vCPU node (about 3.5 CPU allocatable).
   resources:
+    requests:
+      cpu: 500m
+      memory: 2Gi
     limits:
-      cpu: "4000m"
-      memory: "4Gi"
+      cpu: "2"
+      memory: 4Gi
   # -- ServiceAccount settings
   serviceAccount:
     ## Specifies whether a ServiceAccount should be created
@@ -96,8 +101,11 @@ global:
     # -- DB name for defaults db
     defaultDb: fineract_default
 route:
-  enabled: true  
-  host: fineract.openshiftapps.com
+  # -- Create an OpenShift Route for the UI (served by the NGINX gateway).
+  enabled: true
+  # -- Hostname. Leave empty to use the cluster apps wildcard:
+  # <release>-<namespace>.<ingress-domain>
+  host: ""
 # -- MySQL settings - see https://artifacthub.io/packages/helm/bitnami/mysql
 # @default -- see `values.yaml`
 mysql:
